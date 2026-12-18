@@ -116,6 +116,7 @@
           </div>
           <div class="no-print mt-8 flex flex-wrap items-center gap-3">
             <a href="#triage" class="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-[#1B44B8]">▶ Try the agent demo</a>
+            <a href="https://github.com/Nirmitdagli/incident-triage-agent" target="_blank" rel="noopener" class="rounded-full border border-ink/20 bg-white px-5 py-2.5 text-sm font-medium hover:border-ink">incident-triage-agent</a>
             <a href="https://github.com/Nirmitdagli/llm-serving-bench" target="_blank" rel="noopener" class="rounded-full border border-ink/20 bg-white px-5 py-2.5 text-sm font-medium hover:border-ink">llm-serving-bench</a>
             <a href="../index.html" class="rounded-full px-3 py-2.5 text-sm font-medium text-accent hover:underline">Full portfolio</a>
             <a href="../Nirmit_Dagli_AI_Resume.pdf" target="_blank" rel="noopener" class="rounded-full px-3 py-2.5 text-sm font-medium text-accent hover:underline">Résumé (PDF)</a>
@@ -132,8 +133,8 @@
     <section id="agents" class="mx-auto max-w-5xl px-5 pt-16">
       <p class="kicker">Sidecoach Sports · founding engineer</p>
       <h2 class="mt-3 max-w-3xl font-serif text-4xl leading-[1.08] sm:text-[3.2rem]">A Claude agent suite, with an engineer in the loop.</h2>
-      <p class="prose-p mt-5 max-w-3xl">I was the first infrastructure, security and AI hire. The agents run on Claude through Azure AI Foundry and do real operational work: they triage alerts, summarize them, run runbooks, report cost, run security checks, open and update Jira tickets, and propose fixes. Nothing touches production until an engineer approves.</p>
-      <p class="prose-p mt-4 max-w-3xl">The result for the engineering team: of every 20+ alerts, the agents flag the <strong class="font-semibold text-ink">~5 real incidents</strong>, open the tickets, run approved restarts, draft the root-cause analysis and point out recurring patterns. That is about <strong class="font-semibold text-ink">75% less alert noise</strong>.</p>
+      <p class="prose-p mt-5 max-w-3xl">I was the first infrastructure, security and AI hire. The agents run on Claude through Azure AI Foundry and do real operational work: they triage alerts, summarize them, run runbooks, report cost, run security checks, open and update Jira tickets, and propose fixes. In production they only read and report. Restarts and scaling run only in staging, through a fixed script that decides from facts, after an engineer approves. The model is never in that path.</p>
+      <p class="prose-p mt-4 max-w-3xl">The result for the engineering team: of every 20+ alerts, the agents flag the <strong class="font-semibold text-ink">~5 real incidents</strong>, open the tickets, draft the root-cause analysis and point out recurring patterns. That is about <strong class="font-semibold text-ink">75% less alert noise</strong>.</p>
 
       <!-- TRIAGE SIMULATOR -->
       <div id="triage" class="fade wcard mt-10">
@@ -167,13 +168,28 @@
       </div>
 
 
+      <!-- OPEN-SOURCE AGENT -->
+      <div class="fade wcard mt-10">
+        <p class="tag">Open source · personal project</p>
+        <h3 class="mt-2 font-serif text-[1.7rem] leading-tight sm:text-[2rem]">incident-triage-agent: code you can run.</h3>
+        <p class="prose-p mt-3 max-w-3xl">A personal project with synthetic data: an MCP server with read-only tools, a golden set with dev and test splits, prompt-injection handling, and a restart policy the model can't override. CI fails the build if the scores drop.</p>
+        <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div class="stat"><p class="stat-n">0.83</p><p class="stat-l">precision (test split)</p></div>
+          <div class="stat"><p class="stat-n">0.89</p><p class="stat-l">recall (test split)</p></div>
+          <div class="stat"><p class="stat-n">16/16</p><p class="stat-l">injection cases flagged</p></div>
+          <div class="stat"><p class="stat-n">115</p><p class="stat-l">labelled golden-set cases</p></div>
+        </div>
+        <p class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a class="link" href="https://github.com/Nirmitdagli/incident-triage-agent" target="_blank" rel="noopener">Code on GitHub</a><span class="text-muted">Scores are for the rule baseline; every miss is a deliberately hard case.</span></p>
+      </div>
+
+
       <!-- ARCHITECTURE DIAGRAM -->
       <figure class="fade wcard mt-10">
         <p class="tag">How the agent suite is wired</p>
         <div class="mt-4 overflow-x-auto">
           <svg viewBox="0 0 980 430" role="img" aria-labelledby="arch-t arch-d" class="min-w-[760px] w-full" font-family="Inter, ui-sans-serif, system-ui, Arial, sans-serif">
             <title id="arch-t">Sidecoach AI agent suite architecture</title>
-            <desc id="arch-d">Signals from Azure Monitor, GitHub and Defender go to Claude agents on Azure AI Foundry. Agents retrieve internal docs and past incidents through RAG, call the model through the AI gateway, and propose actions. An engineer approves in Teams, then the MCP agent service acts in Jira, Teams and Azure. A golden set and eval harness gate every prompt, model and retrieval change.</desc>
+            <desc id="arch-d">Signals from Azure Monitor, GitHub and Defender go to Claude agents on Azure AI Foundry. Agents retrieve internal docs and past incidents through RAG, call the model through the AI gateway, and propose actions. An engineer approves in Teams, then the MCP agent service acts in Jira, Teams and Azure. An eval harness on a golden set runs on prompt, model and retrieval changes.</desc>
             <defs>
               <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9AA0AA"/></marker>
               <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0A7A55"/></marker>
@@ -224,12 +240,12 @@
             <text class="hd" x="806" y="148">MCP agent service</text>
             <text class="tx" x="806" y="176">Jira: open, update tickets</text>
             <text class="tx" x="806" y="198">Teams: summaries</text>
-            <text class="tx" x="806" y="220">Azure: restarts, scaling</text>
+            <text class="tx" x="806" y="220">Azure (staging): restarts, scaling</text>
 
             <!-- evals -->
             <rect x="572" y="300" width="398" height="78" rx="12" fill="#E8F5EF" stroke="#0A7A55" stroke-width="1.4"/>
             <text class="hd" x="588" y="327">Golden set and eval harness</text>
-            <text class="tx" x="588" y="349">Gates every prompt, model and retrieval change</text>
+            <text class="tx" x="588" y="349">Runs on prompt, model and retrieval changes</text>
 
             <!-- links -->
             <path class="lk" d="M180 195 H236" marker-end="url(#ar)"/>
@@ -319,7 +335,7 @@
           <p class="tag">Open source · llm-serving-bench · Tesla T4</p>
           <p class="mt-4 font-serif text-[3.6rem] leading-none sm:text-[4.6rem]">609 vs 384</p>
           <p class="mt-3 text-sm text-muted">output tokens per second at 64 users, vLLM vs SGLang, on the same GPU, model and memory budget.</p>
-          <p class="prose-p mt-6">Across 2,048 requests, vLLM's median user waited <strong class="font-semibold text-ink">1.8 seconds</strong> for the first token at 64 users, against 7.4 seconds on SGLang. AWQ 4-bit made single-user decode <strong class="font-semibold text-ink">2.3x faster</strong> but added only 5% throughput at 64 users, because decode is memory-bandwidth bound.</p>
+          <p class="prose-p mt-6">Across 2,048 requests, vLLM's median user waited <strong class="font-semibold text-ink">1.8 seconds</strong> for the first token at 64 users, against 7.4 seconds on SGLang. AWQ 4-bit made single-user decode <strong class="font-semibold text-ink">2.3x faster</strong> but added only 5% throughput at 64 users, because decode is memory-bandwidth bound. Continuous batching did the heavy lifting: going from 1 to 64 users raised vLLM throughput <strong class="font-semibold text-ink">12x</strong> (51 to 609 tokens/s), at the cost of per-user decode slowing from 20 to 92 ms per token. Every prompt was unique and both engines got the same 85% memory (KV cache) budget, so prefix caching could not skew the result.</p>
           <p class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a class="link" href="../writing/vllm-vs-sglang-t4.html">Read the write-up</a><a class="link" href="https://github.com/Nirmitdagli/llm-serving-bench" target="_blank" rel="noopener">Harness on GitHub</a></p>
         </article>
         <article class="fade">
@@ -378,8 +394,8 @@
       </div>
 
       <dl class="mt-12 grid gap-8 sm:grid-cols-2">
-        <div class="note"><dt>Self-hosted LLMs on Kubernetes</dt><dd>Llama 3, Mistral, Gemma and DeepSeek at 4-bit on Kubernetes GPU nodes with the NVIDIA GPU Operator and Cilium. CUDA out-of-memory failures kept taking models down, so I put them behind a process-isolated FastAPI server, which eliminated those failures.</dd></div>
-        <div class="note"><dt>Now building</dt><dd>A vLLM serving platform on Kubernetes with autoscaling on request queue depth and DCGM, Prometheus and Grafana GPU dashboards, plus a 2-node NCCL lab and a GPU failure runbook (XID errors, ECC, drain and replace).</dd></div>
+        <div class="note"><dt>Self-hosted LLMs on Kubernetes</dt><dd>Llama 3, Mistral, Gemma and DeepSeek at 4-bit on Kubernetes GPU nodes with the NVIDIA GPU Operator and Cilium. CUDA out-of-memory failures kept taking models down, so I put them behind a process-isolated FastAPI server that handles model loading and swapping, which eliminated those failures. On the lab's multi-GPU nodes I also applied speculative decoding in vLLM and SGLang, prefill/decode disaggregation, and tensor and pipeline parallelism with NCCL, scheduled GPU jobs with Slurm, and built and trained a small GPT-style language model from scratch.</dd></div>
+        <div class="note"><dt>Now building</dt><dd>A vLLM serving platform on Kubernetes with autoscaling on request queue depth and DCGM, Prometheus and Grafana GPU dashboards. Plus a GPU failure runbook (XID errors, ECC, drain and replace).</dd></div>
       </dl>
     </section>
 
@@ -387,6 +403,18 @@
     <section id="adoption" class="mx-auto max-w-5xl px-5 pt-24">
       <p class="kicker">Getting AI adopted</p>
       <h2 class="mt-3 max-w-3xl font-serif text-4xl leading-[1.08] sm:text-[3.2rem]">The hard part is rarely the model.</h2>
+
+      <article class="fade mt-12 grid gap-6 border-t border-line pt-10 md:grid-cols-[210px_1fr] md:gap-10">
+        <div>
+          <p class="tag">Sidecoach Sports · 2026</p>
+          <p class="mt-3 font-serif text-5xl leading-none">~200</p>
+          <p class="mt-2 text-sm text-muted">schools on the platform, from zero when I joined in August</p>
+        </div>
+        <div class="max-w-2xl">
+          <h3 class="font-serif text-[1.9rem] leading-tight">Working directly with the people who use it</h3>
+          <p class="prose-p mt-4">I work directly with client schools to connect them to the platform, and I own payments in Stripe. I'm also building the company CRM in TypeScript on Cloudflare. It's the same loop as a forward-deployed role: hear the problem from the customer, ship the fix, and check that it worked.</p>
+        </div>
+      </article>
 
       <article class="fade mt-12 grid gap-6 border-t border-line pt-10 md:grid-cols-[210px_1fr] md:gap-10">
         <div>
@@ -462,7 +490,7 @@
             <a class="rounded-full border border-ink/20 bg-white px-5 py-2.5 text-sm font-medium hover:border-ink" href="https://github.com/Nirmitdagli" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
-        <p class="mt-12 text-sm text-muted">The infrastructure side of my work (Kubernetes, networking, production security) is on the <a class="link" href="../index.html">main portfolio</a>, and the quantum research is <a class="link" href="../quantum/">here</a>.</p>
+        <p class="mt-12 text-sm text-muted">The infrastructure side of my work (Kubernetes, networking, production security) is on the <a class="link" href="../index.html">main portfolio</a>.</p>
       </div>
     </section>
   </main>
@@ -486,7 +514,7 @@
       const alerts = [
         N('CPU 82% on web-2 for 2 min', 'auto-recovered'),
         N('Health probe flap on api-staging', 'staging'),
-        R('api-prod 5xx rate at 12% for 6 min', 'Open ticket, restart api-prod pods', 'Ticket OPS-214 opened. Pods restarted, 5xx back under 0.5%. RCA draft: bad config shipped in deploy #412.'),
+        R('api-prod 5xx rate at 12% for 6 min', 'Open ticket, page on-call (prod is read-only for agents)', 'Ticket OPS-214 opened with the evidence. On-call paged. RCA draft: bad config shipped in deploy #412.'),
         N('Disk 71% on logs volume', 'below threshold'),
         N('CPU 82% on web-2 for 2 min', 'duplicate'),
         N('TLS cert expires in 29 days', 'already ticketed'),
@@ -495,7 +523,7 @@
         N('Pod worker-3 restarted once', 'self-healed'),
         N('502 spike 0.3% for 40s', 'transient'),
         N('Health probe flap on api-staging', 'duplicate'),
-        R('Webhook queue backlog growing for 15 min', 'Open ticket, scale consumers 2 to 4', 'Ticket OPS-216 opened. Consumers scaled, backlog draining. RCA draft: retry storm from an upstream timeout.'),
+        R('Webhook queue backlog growing for 15 min', 'Open ticket, propose scaling consumers 2 to 4', 'Ticket OPS-216 opened. Scale-up proposed to the on-call engineer. RCA draft: retry storm from an upstream timeout.'),
         N('Memory 77% on cache-1', 'normal pattern'),
         N('Nightly backup took 9 min longer', 'informational'),
         N('Disk 71% on logs volume', 'duplicate'),
