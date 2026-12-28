@@ -111,7 +111,7 @@
           <p class="kicker">Applied AI engineer · forward-deployed work</p>
           <h1 class="mt-5 font-serif text-[2.8rem] leading-[1.02] sm:text-6xl md:text-[4.2rem]">From a business problem to AI in <em class="text-metric">production</em>.</h1>
           <div class="mt-7 max-w-xl space-y-4 text-[1.05rem] leading-relaxed text-muted">
-            <p>I'm not titled FDE, but my work is FDE-shaped: I take a business problem, build the AI system, and ship it with scoped permissions and evals. At Sidecoach Sports I built our Claude agents (MCP tools, RAG, golden-set evals, an AI gateway) and work directly with the schools that use our platform.</p>
+            <p>I'm not titled FDE, but my work is FDE-shaped: I take a business problem, build the AI system, and ship it with scoped permissions and evals. At Sidecoach Sports I built our Claude agents (MCP tools, RAG, golden-set evals, an AI gateway) and work directly with the clients who use our platform.</p>
             <p>Underneath that sits 5+ years of infrastructure, security and compliance. I've shipped AI where the answer is no by default: a global bank, and a company that handles children's education data.</p>
           </div>
           <div class="no-print mt-8 flex flex-wrap items-center gap-3">
@@ -133,7 +133,7 @@
     <section class="mx-auto max-w-5xl px-5 pt-10">
       <p class="kicker">How I work</p>
       <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="fade wcard"><p class="tag">1 · Scope</p><h3 class="mt-2 font-serif text-2xl leading-tight">Start with the customer's problem</h3><p class="mt-3 text-[.95rem] leading-relaxed text-muted">Client schools at Sidecoach, engineers and security teams at a global bank. I learn what's blocking them before I pick a model.</p></div>
+        <div class="fade wcard"><p class="tag">1 · Scope</p><h3 class="mt-2 font-serif text-2xl leading-tight">Start with the customer's problem</h3><p class="mt-3 text-[.95rem] leading-relaxed text-muted">Clients at Sidecoach, engineers and security teams at a global bank. I learn what's blocking them before I pick a model.</p></div>
         <div class="fade wcard"><p class="tag">2 · Build</p><h3 class="mt-2 font-serif text-2xl leading-tight">Wire AI into real systems</h3><p class="mt-3 text-[.95rem] leading-relaxed text-muted">Claude agents with MCP tools into Azure, Jira and Teams, and RAG over the company's own docs and incidents.</p></div>
         <div class="fade wcard"><p class="tag">3 · Prove</p><h3 class="mt-2 font-serif text-2xl leading-tight">Measure it with evals</h3><p class="mt-3 text-[.95rem] leading-relaxed text-muted">A golden set and an eval harness that run on prompt, model and retrieval changes, so a regression shows up before users see it.</p></div>
         <div class="fade wcard"><p class="tag">4 · Ship safely</p><h3 class="mt-2 font-serif text-2xl leading-tight">Scope what the agent can touch</h3><p class="mt-3 text-[.95rem] leading-relaxed text-muted">Read-only in production, approval gates, PII redaction and tracing. The model is never the thing that restarts a service.</p></div>
@@ -281,7 +281,7 @@
         <article class="fade">
           <p class="tag">Quality · golden set and evals</p>
           <h3 class="mt-3 font-serif text-[2.1rem] leading-tight">Proof it works, before it ships</h3>
-          <p class="prose-p mt-4">A golden set built from live sources (Kaggle datasets, live vulnerability feeds and real alert events) and an eval harness that runs on prompt, model and retrieval changes, so regressions are caught before release. Fine-tuning is measured against the base model on the same golden set before it goes anywhere near users.</p>
+          <p class="prose-p mt-4">A golden set built from live sources (Kaggle datasets, live vulnerability feeds and real alert events) and an eval harness that runs on prompt, model and retrieval changes, so regressions are caught before release. Retrieval is hybrid (keyword plus vector on pgvector), and recall is checked against the runbook each eval case should find.</p>
         </article>
         <article class="fade">
           <p class="tag">Safety · AI gateway</p>
@@ -332,7 +332,7 @@
 
       <dl class="mt-12 grid gap-8 sm:grid-cols-2">
         <div class="note"><dt>Why the approval gate matters</dt><dd>An agent that can open tickets and run runbooks is useful exactly as long as people trust it. Human approval on every action is what got the suite into production instead of a sandbox.</dd></div>
-        <div class="note"><dt>Built on</dt><dd>Claude on Azure AI Foundry, MCP, RAG, golden-set evals, fine-tuning, Entra ID, OpenTelemetry, Jira, Teams, GitHub CI/CD.</dd></div>
+        <div class="note"><dt>Built on</dt><dd>Claude on Azure AI Foundry, MCP, hybrid RAG, golden-set evals, Entra ID, OpenTelemetry, Jira, Teams, GitHub CI/CD.</dd></div>
       </dl>
     </section>
 
@@ -419,11 +419,30 @@
         <div>
           <p class="tag">Sidecoach Sports · 2026</p>
           <p class="mt-3 font-serif text-5xl leading-none">~200</p>
-          <p class="mt-2 text-sm text-muted">schools on the platform, from zero when I joined in August</p>
+          <p class="mt-2 text-sm text-muted">clients on the platform, from zero when I joined in August</p>
         </div>
         <div class="max-w-2xl">
           <h3 class="font-serif text-[1.9rem] leading-tight">Working directly with the people who use it</h3>
-          <p class="prose-p mt-4">I work directly with client schools to connect them to the platform, and I own payments in Stripe. I'm also building the company CRM in TypeScript on Cloudflare. It's the same loop as a forward-deployed role: hear the problem from the customer, ship the fix, and check that it worked.</p>
+          <p class="prose-p mt-4">I work directly with clients to connect them to the platform, and I own payments in Stripe. I'm also building the company CRM in TypeScript on Cloudflare. It's the same loop as a forward-deployed role: hear the problem from the customer, ship the fix, and check that it worked.</p>
+        </div>
+      </article>
+
+      <article class="fade mt-12 grid gap-6 border-t border-line pt-10 md:grid-cols-[210px_1fr] md:gap-10">
+        <div>
+          <p class="tag">Case study · Dec 2026</p>
+          <p class="mt-3 font-serif text-5xl leading-none">24 days</p>
+          <p class="mt-2 text-sm text-muted">from a one-line idea to a working AI feature on staging</p>
+        </div>
+        <div class="max-w-2xl">
+          <h3 class="font-serif text-[1.9rem] leading-tight">AI onboarding: a coach's old website becomes a new site draft</h3>
+          <p class="prose-p mt-4">Coaches moving to Sidecoach already had camp websites, and rebuilding them by hand took hours. I own the AI side and the import end to end: a coach pastes up to five links, the system reads the site, and Claude drafts every page (programs, camps, coaches, FAQs, home page). The coach reviews each field before anything goes live.</p>
+          <p class="prose-p mt-4">I treated the model as a contract, not a chat: a versioned prompt and JSON schema, pinned by tests, where every field comes back with its value, a confidence, a flag and the page it came from. Before any customer saw it, I scored it on 11 real camp websites by hand and by script. No invented facts turned up, and the eval caught two blockers (schema size and an output cut-off) early.</p>
+          <ul class="prose-p mt-4 list-disc space-y-1 pl-5">
+            <li>Prices are never imported, and links and photos can only come from what the system actually found or the coach uploaded.</li>
+            <li>Hard caps on pages read and AI spend, per import and per day, with every import's cost logged.</li>
+            <li>A customer asked for a "dummy proof" upload for messy contact spreadsheets. It went from their ticket to tested on staging in 2 days.</li>
+          </ul>
+          <p class="mt-4 text-sm text-muted">Running on staging; production review is scheduled for January 2027. Details are kept general because the work belongs to Sidecoach.</p>
         </div>
       </article>
 
